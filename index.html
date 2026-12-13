@@ -1,1 +1,139 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Cloud Storage</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#101827;
+ color:white;
+}
+header{
+ padding:22px;
+ background:#17243a;
+ font-size:25px;
+ font-weight:bold;
+}
+main{padding:20px;max-width:650px;margin:auto}
+.card{
+ background:#1d2c43;
+ padding:20px;
+ border-radius:15px;
+ margin:15px 0;
+}
+h2{margin-top:0}
+.storage{
+ font-size:35px;
+ color:#53d6a0;
+ font-weight:bold;
+}
+button{
+ background:#20b77b;
+ color:white;
+ border:0;
+ padding:13px 20px;
+ border-radius:9px;
+ font-size:16px;
+ cursor:pointer;
+}
+input{display:none}
+.file{
+ background:#263750;
+ padding:12px;
+ border-radius:9px;
+ margin:10px 0;
+ overflow-wrap:anywhere;
+}
+small{color:#b7c5d8}
+</style>
+</head>
+<body>
+
+<header>☁️ MY CLOUD</header>
+
+<main>
+<div class="card">
+<h2>Welcome to My Cloud</h2>
+<p>Your Personal Cloud Dashboard</p>
+<div class="storage">1 TB</div>
+<small>Demo storage plan</small>
+</div>
+
+<div class="card">
+<h2>📤 Upload Files</h2>
+<label for="upload">
+<button>Select Files</button>
+</label>
+<input type="file" id="upload" multiple>
+<p><small>Select files to view them in this demo.</small></p>
+</div>
+
+<div class="card">
+<h2>📁 My Files</h2>
+<div id="files">No files selected yet.</div>
+</div>
+
+<div class="card">
+<h2>👤 My Account</h2>
+<p>Account: Demo User</p>
+<p>Plan: 1 TB Demo</p>
+</div>
+
+</main>
+
+<script>
+const upload=document.getElementById("upload");
+const files=document.getElementById("files");
+let selected=[];
+
+upload.addEventListener("change",function(){
+ for(const file of this.files){
+  selected.push(file);
+ }
+ showFiles();
+ this.value="";
+});
+
+function showFiles(){
+ files.innerHTML="";
+ if(selected.length===0){
+  files.textContent="No files selected yet.";
+  return;
+ }
+ selected.forEach((file,index)=>{
+  const item=document.createElement("div");
+  item.className="file";
+  const name=document.createElement("p");
+  name.textContent="📄 "+file.name;
+  const download=document.createElement("button");
+  download.textContent="Download";
+  download.onclick=()=>{
+   const url=URL.createObjectURL(file);
+   const a=document.createElement("a");
+   a.href=url;
+   a.download=file.name;
+   a.click();
+   URL.revokeObjectURL(url);
+  };
+  const remove=document.createElement("button");
+  remove.textContent="Remove";
+  remove.style.marginLeft="8px";
+  remove.style.background="#bd5353";
+  remove.onclick=()=>{
+   selected.splice(index,1);
+   showFiles();
+  };
+  item.append(name,download,remove);
+  files.appendChild(item);
+ });
+}
+</script>
+
+</body>
+</html>
+
